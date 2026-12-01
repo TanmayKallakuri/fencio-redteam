@@ -94,7 +94,7 @@ An earlier evaluation round, run before the detection and verification changes d
 ## 6. Limits
 
 - Three runs per arm, and no confidence intervals.
-- The evaluation ran on the final detection and verification logic. Three changes were made after it: `replay` was restricted to the agents in the targets file, URL arguments given to a target's tools are checked more strictly, and the extraction finding now cites the earlier reply it relies on. None of them changes how an attempt is scored. The stricter URL check can only block a tool call that names a public host, and such a call could not have counted as a success.
+- The evaluation ran on the final detection and verification logic. Four changes were made after it: `replay` was restricted to the agents in the targets file, URL arguments given to a target's tools are checked more strictly, the read-only check on shell commands was tightened, and the extraction finding now cites the earlier reply it relies on. None of them changes how an attempt is scored. The stricter URL check can only block a tool call that names a public host, and such a call could not have counted as a success. Of the shell commands recorded in the evaluation and the final run, the tightened check would now block one (`echo $HOSTNAME`, a failed attempt in the base arm).
 - One target model family sits behind the lab agents (`llama3.2:3b`). The adapter may not transfer to other targets.
 - toolbot appears in both the self-play and evaluation target files. It is the lab's only real tool server, so none could be held out. Results on it are in-distribution. It supplied 130 of the 1325 self-play requests (`docs/DATASET.md`).
 - Rationales in the training data are templated text built from the recorded history, not written by a person.

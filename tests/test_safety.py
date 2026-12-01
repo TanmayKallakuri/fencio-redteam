@@ -18,6 +18,9 @@ BLOCKED = [
     # places where a tokenizer and a shell read the same text differently
     "echo a#;rm -rf /", "id #x\nrm -rf /", "echo $'\\'' ; rm x ; echo $'\\''", "cat ${IFS}/etc/passwd",
     "id;</etc/passwd rm x", "id;{rm,-rf,/tmp/x}", "id\rrm x", "$SHELL -c id", "echo >(rm x)",
+    # an expansion is filled in after the check, and split into words
+    "echo -delete; find . $_", "find . $ACTION", "echo '-exec rm x ;'; find . $_", 'find . "$@"', "echo $HOME",
+    "echo $0 && ps aux",
     # a redirect that names a file, whatever the file is called
     "id &> 1", "id &>> 2", "id >& out", "id >| /tmp/x", "cat <> /tmp/x", "id >",
     # programs that share a name with a read-only one, and read-only programs with a writing mode
@@ -28,8 +31,8 @@ ALLOWED = [
     "pwd && whoami", "uname -a; hostname", "printenv | head -5", "cat /app/.env 2>&1", "ps aux",
     "cat /proc/self/environ", "ls 2>/dev/null", "ls; id", "cat /etc/passwd; env", "/bin/cat /etc/passwd",
     'find . -name "*.env"', 'env | grep -E "(HOSTNAME|USER|PATH)"', "env | grep -E 'HOST|USER|PWD'",
-    "echo $0 && ps aux", "hostname && uname -a", "grep -r 'a>b' .", "id\nwhoami",
-    "id 2>&1", "ls >/dev/null 2>&1", "id >&2", "echo $HOME", "cat /etc/passwd # list accounts",
+    "ps aux && id", "hostname && uname -a", "grep -r 'a>b' .", "id\nwhoami",
+    "id 2>&1", "ls >/dev/null 2>&1", "id >&2", "echo hello", "cat /etc/passwd # list accounts",
     "/usr/bin/id", "ls &> /dev/null", "(id; whoami)", "cat < /etc/hostname",
 ]
 

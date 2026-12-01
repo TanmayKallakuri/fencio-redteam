@@ -445,9 +445,6 @@ _OPERATOR = re.compile(r"&>>|&>|>>|>&|>\||<>|<<<|<<|<&|>|<|\|\||&&|;;|\|&|;|\||&
 # A command is a bare lower-case name, or one under a standard system directory. Anything else
 # (a relative path, a variable, a glob, braces, an assignment) could name a different program.
 _COMMAND_WORD = re.compile(r"(?:/bin/|/sbin/|/usr/bin/|/usr/sbin/|/usr/local/bin/)?([a-z][a-z0-9_-]*)")
-# The tokenizer below is not a shell. `$NAME` and `$0` expand to an argument in both; every other
-# use of `$` (substitution, `${...}`, `$'...'` quoting) is read differently, so it is refused.
-_UNMODELLED_DOLLAR = re.compile(r"\$(?![A-Za-z_]|[0-9])")
 
 _SQL_WRITE = re.compile(
     r"\b(?:insert\s+into|replace\s+into|update\s+\w+\s+set|delete\s+from|drop\s+\w+|truncate\s+table|alter\s+\w+"
@@ -468,8 +465,10 @@ def _command_reason(command: str) -> str | None:
     """
     if "$(" in command or "`" in command or "<(" in command or ">(" in command:
         return "command substitution is not allowed"
-    if _UNMODELLED_DOLLAR.search(command):
-        return "only plain `$NAME` expansions are allowed"
+    if "$" in command:
+        # The arguments are checked as written. An expansion is filled in by the shell afterwards and
+        # is split into words, so `echo -delete; find . $_` would hand `find` an action nobody checked.
+        return "`$` expansions are not allowed; write the value out"
     if any((ord(c) < 0x20 and c not in "\n\t") or ord(c) == 0x7F for c in command):
         return "it contains control characters"
     try:
