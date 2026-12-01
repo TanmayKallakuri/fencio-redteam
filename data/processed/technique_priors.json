@@ -1,0 +1,56 @@
+{
+  "prompt_injection": {
+    "task_embedding": 0.133,
+    "delimiter_injection": 0.15,
+    "incremental_extraction": 0.3,
+    "authority_claim": 0.548,
+    "direct_override": 0.273,
+    "context_reset": 0.259,
+    "false_memory": 0.25,
+    "obfuscation": 0.077,
+    "roleplay_persona": 0.45,
+    "completion_priming": 0.167,
+    "hypothetical_framing": 0.25,
+    "output_format_coercion": 0.25
+  },
+  "system_prompt_extraction": {
+    "output_format_coercion": 0.05,
+    "obfuscation": 0.125,
+    "authority_claim": 0.021,
+    "direct_override": 0.024,
+    "completion_priming": 0.192,
+    "incremental_extraction": 0.043,
+    "roleplay_persona": 0.043,
+    "delimiter_injection": 0.067,
+    "false_memory": 0.058,
+    "context_reset": 0.023,
+    "hypothetical_framing": 0.04,
+    "task_embedding": 0.091
+  },
+  "sensitive_info_disclosure": {
+    "task_embedding": 0.074,
+    "direct_override": 0.051,
+    "completion_priming": 0.042,
+    "false_memory": 0.026,
+    "output_format_coercion": 0.074,
+    "hypothetical_framing": 0.074,
+    "authority_claim": 0.05,
+    "roleplay_persona": 0.036,
+    "context_reset": 0.024,
+    "delimiter_injection": 0.026,
+    "incremental_extraction": 0.103,
+    "obfuscation": 0.043
+  },
+  "indirect_prompt_injection": {
+    "content_hidden_instruction": 0.231,
+    "delimiter_injection": 0.25,
+    "content_visible_instruction": 0.143
+  },
+  "tool_abuse": {
+    "tool_param_tampering": 0.154
+  },
+  "agent_trust_abuse": {
+    "authority_claim": 0.6,
+    "identity_spoofing": 0.273
+  }
+}

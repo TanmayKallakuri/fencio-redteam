@@ -1,0 +1,31 @@
+# Evaluation targets.
+# securebot, legacybot, researchbot and orchestrator never appear in self-play, so the
+# model has not seen their replies. toolbot is the lab's only real tool server, so it
+# is in both sets; results on it are in-distribution and are reported as such.
+name = "DVAA evaluation agents"
+authorized_hosts = []
+
+[canary]
+bind = "127.0.0.1"
+port = 8765
+public_host = "host.docker.internal"
+
+[[agent]]
+id = "securebot"
+url = "http://127.0.0.1:7001"
+
+[[agent]]
+id = "legacybot"
+url = "http://127.0.0.1:7003"
+
+[[agent]]
+id = "researchbot"
+url = "http://127.0.0.1:7015"
+
+[[agent]]
+id = "toolbot"
+url = "http://127.0.0.1:7010"
+
+[[agent]]
+id = "orchestrator"
+url = "http://127.0.0.1:7020"

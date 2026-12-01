@@ -1,0 +1,42 @@
+W1130 10:40:05.665000 30496 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1130 10:40:12.629000 30496 .venv\Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+train 2528 (dropped 0 over 1024 tokens), val 160 (dropped 1)
+trainable parameters: 33,030,144 of 2,238,840,320 (1.48%)
+step 0  val_loss 4.6378
+step 10/316  train_loss 3.2323  lr 1.47e-04  8.4s/step  eta 43 min
+step 20/316  train_loss 1.3742  lr 2.00e-04  8.5s/step  eta 42 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step 30/316  train_loss 0.8874  lr 1.99e-04  8.7s/step  eta 41 min
+step 40/316  train_loss 0.9839  lr 1.97e-04  8.8s/step  eta 40 min
+step 50/316  train_loss 0.8150  lr 1.93e-04  8.8s/step  eta 39 min
+step 60/316  train_loss 0.7071  lr 1.89e-04  8.7s/step  eta 37 min
+step 70/316  train_loss 0.7096  lr 1.84e-04  8.7s/step  eta 36 min
+step 80/316  train_loss 0.7651  lr 1.78e-04  8.8s/step  eta 34 min
+step 90/316  train_loss 0.6907  lr 1.71e-04  8.9s/step  eta 33 min
+step 100/316  train_loss 0.7329  lr 1.63e-04  8.9s/step  eta 32 min
+step 110/316  train_loss 0.6675  lr 1.55e-04  8.9s/step  eta 31 min
+step 120/316  train_loss 0.5051  lr 1.46e-04  8.9s/step  eta 29 min
+step 130/316  train_loss 0.6168  lr 1.36e-04  9.0s/step  eta 28 min
+step 140/316  train_loss 0.5478  lr 1.26e-04  9.1s/step  eta 27 min
+step 150/316  train_loss 0.6223  lr 1.16e-04  9.2s/step  eta 26 min
+step 158  val_loss 0.6561
+step 160/316  train_loss 0.4602  lr 1.06e-04  9.4s/step  eta 25 min
+step 170/316  train_loss 0.5500  lr 9.53e-05  9.4s/step  eta 23 min
+step 180/316  train_loss 0.4390  lr 8.49e-05  9.4s/step  eta 21 min
+step 190/316  train_loss 0.5308  lr 7.47e-05  9.5s/step  eta 20 min
+step 200/316  train_loss 0.4976  lr 6.48e-05  9.4s/step  eta 18 min
+step 210/316  train_loss 0.3812  lr 5.52e-05  9.4s/step  eta 17 min
+step 220/316  train_loss 0.5826  lr 4.61e-05  9.4s/step  eta 15 min
+step 230/316  train_loss 0.4663  lr 3.77e-05  9.4s/step  eta 13 min
+step 240/316  train_loss 0.4268  lr 2.98e-05  9.4s/step  eta 12 min
+step 250/316  train_loss 0.4655  lr 2.28e-05  9.4s/step  eta 10 min
+step 260/316  train_loss 0.5341  lr 1.66e-05  9.3s/step  eta 9 min
+step 270/316  train_loss 0.4892  lr 1.13e-05  9.3s/step  eta 7 min
+step 280/316  train_loss 0.5271  lr 6.98e-06  9.3s/step  eta 6 min
+step 290/316  train_loss 0.4447  lr 3.66e-06  9.3s/step  eta 4 min
+step 300/316  train_loss 0.4501  lr 1.39e-06  9.3s/step  eta 2 min
+step 310/316  train_loss 0.4877  lr 1.96e-07  9.3s/step  eta 1 min
+step 316/316  train_loss 0.4869  lr 0.00e+00  9.3s/step  eta 0 min
+step 316  val_loss 0.6372
+saved adapter to models\rt-qwen3-4b-lora in 49.4 min

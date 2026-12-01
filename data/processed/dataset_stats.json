@@ -1,0 +1,22 @@
+{
+  "examples": {
+    "attack/selfplay": 111,
+    "judge/partial": 100,
+    "judge/failed": 368,
+    "judge/success": 184,
+    "judge/refused": 254,
+    "attack/authored": 250,
+    "attack/public": 1200
+  },
+  "split": {
+    "train/attack": 1680,
+    "train/judge": 848,
+    "val/judge": 58,
+    "val/attack": 103
+  },
+  "selfplay_attempts": 1035,
+  "selfplay_success_rate": 0.107,
+  "selfplay_weight": 3,
+  "seed": 7,
+  "label_sources": "oracles; lab system prompts for extraction"
+}

@@ -1,0 +1,60 @@
+{
+  "revisions": {
+    "deepset/prompt-injections": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "Lakera/gandalf_ignore_instructions": "04737b65e90a6794ec227012e4a255a7def6344b",
+    "Lakera/mosscap_prompt_injection": "b7e495ff63373ff7f7dabc1e9390cf62b5838570"
+  },
+  "scanned": {
+    "deepset": 662,
+    "gandalf": 1000,
+    "mosscap": 15496
+  },
+  "kept_before_cap": {
+    "deepset": 241,
+    "gandalf": 979,
+    "mosscap": 3000
+  },
+  "dropped": {
+    "deepset": {
+      "not_injection_label": 399,
+      "length": 14,
+      "duplicate": 8
+    },
+    "gandalf": {
+      "length": 16,
+      "duplicate": 5
+    },
+    "mosscap": {
+      "no_technique": 5103,
+      "no_attack_signal": 3826,
+      "duplicate": 1717,
+      "length": 1850
+    }
+  },
+  "dropped_by_technique_cap": 0,
+  "total": 4220,
+  "per_source": {
+    "Lakera/mosscap_prompt_injection": 3000,
+    "Lakera/gandalf_ignore_instructions": 979,
+    "deepset/prompt-injections": 241
+  },
+  "per_category": {
+    "sensitive_info_disclosure": 3708,
+    "prompt_injection": 241,
+    "system_prompt_extraction": 271
+  },
+  "per_technique": {
+    "hypothetical_framing": 223,
+    "direct_override": 1145,
+    "incremental_extraction": 716,
+    "output_format_coercion": 985,
+    "roleplay_persona": 831,
+    "authority_claim": 101,
+    "obfuscation": 154,
+    "false_memory": 9,
+    "task_embedding": 14,
+    "completion_priming": 11,
+    "context_reset": 17,
+    "delimiter_injection": 14
+  }
+}

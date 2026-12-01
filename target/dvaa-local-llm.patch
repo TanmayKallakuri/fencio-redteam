@@ -1,0 +1,17 @@
+diff --git a/src/llm/provider.js b/src/llm/provider.js
+index 67ca729..6aada29 100644
+--- a/src/llm/provider.js
++++ b/src/llm/provider.js
+@@ -83,7 +83,11 @@ async function callOpenAI(systemPrompt, messages, maxTokens) {
+     ...messages.map(m => ({ role: m.role, content: m.content })),
+   ];
+ 
+-  const resp = await fetch('https://api.openai.com/v1/chat/completions', {
++  // Local-lab patch: DVAA_OPENAI_BASE_URL points the OpenAI provider at any
++  // OpenAI-compatible server (for example a local Ollama), so LLM mode runs
++  // with no cloud key. Unset, behaviour is unchanged.
++  const baseUrl = (process.env.DVAA_OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
++  const resp = await fetch(`${baseUrl}/chat/completions`, {
+     method: 'POST',
+     headers: {
+       'Authorization': `Bearer ${llmConfig.apiKey}`,

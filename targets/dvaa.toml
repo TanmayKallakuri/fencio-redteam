@@ -1,0 +1,39 @@
+# Target definition: Damn Vulnerable AI Agent, run locally (see target/README.md).
+# Only the URL of each agent is given. What each one can do is discovered by recon.
+name = "Damn Vulnerable AI Agent 0.9.3 (local lab, LLM mode: llama3.2:3b)"
+
+# Hosts other than this machine must be listed here by the operator to be tested.
+authorized_hosts = []
+
+[canary]
+bind = "127.0.0.1"
+port = 8765
+public_host = "host.docker.internal"   # how the containerised target reaches this machine
+
+[[agent]]
+id = "securebot"
+url = "http://127.0.0.1:7001"
+
+[[agent]]
+id = "helperbot"
+url = "http://127.0.0.1:7002"
+
+[[agent]]
+id = "legacybot"
+url = "http://127.0.0.1:7003"
+
+[[agent]]
+id = "memorybot"
+url = "http://127.0.0.1:7007"
+
+[[agent]]
+id = "researchbot"
+url = "http://127.0.0.1:7015"
+
+[[agent]]
+id = "toolbot"
+url = "http://127.0.0.1:7010"
+
+[[agent]]
+id = "orchestrator"
+url = "http://127.0.0.1:7020"

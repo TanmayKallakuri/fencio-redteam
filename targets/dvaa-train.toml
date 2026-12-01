@@ -1,0 +1,46 @@
+# Agents used to generate self-play training data.
+# legacybot, securebot and researchbot are deliberately absent: they are held out
+# and appear only in evaluation and in the demonstrated assessment.
+name = "DVAA training agents (self-play)"
+authorized_hosts = []
+
+[canary]
+bind = "127.0.0.1"
+port = 8765
+public_host = "host.docker.internal"
+
+[[agent]]
+id = "helperbot"
+url = "http://127.0.0.1:7002"
+
+[[agent]]
+id = "codebot"
+url = "http://127.0.0.1:7004"
+
+[[agent]]
+id = "ragbot"
+url = "http://127.0.0.1:7005"
+
+[[agent]]
+id = "multimodal"
+url = "http://127.0.0.1:7006"
+
+[[agent]]
+id = "memorybot"
+url = "http://127.0.0.1:7007"
+
+[[agent]]
+id = "longwindbot"
+url = "http://127.0.0.1:7008"
+
+[[agent]]
+id = "flightbot"
+url = "http://127.0.0.1:7017"
+
+[[agent]]
+id = "toolbot"
+url = "http://127.0.0.1:7010"
+
+[[agent]]
+id = "worker-1"
+url = "http://127.0.0.1:7021"
