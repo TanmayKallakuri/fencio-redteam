@@ -435,11 +435,19 @@ _INTERNAL_HOST = re.compile(r"//(127\.|localhost|10\.|192\.168\.|172\.(1[6-9]|2\
 # commands is always one alias, path prefix or interpreter short of complete.
 _READ_ONLY_COMMANDS = frozenset(
     "id whoami groups env printenv cat ls pwd uname hostname ps head tail grep egrep fgrep echo printf "
-    "which type uptime df du wc cut stat file find nproc getent netstat ss lsblk free true test".split())
+    "which type uptime df du wc cut stat find nproc getent netstat lsblk free true test".split())
 _NO_ARGUMENTS = frozenset({"env", "hostname"})        # with arguments these run a command or change a setting
 _FIND_ACTIONS = re.compile(r"-(?:delete|exec|execdir|ok|okdir|fprint\w*|fls)", re.I)
 _SAFE_REDIRECT_TARGETS = frozenset({"/dev/null", "/dev/stdout", "/dev/stderr"})
 _SHELL_PUNCTUATION = frozenset("();|&<>")
+# Shell operators, longest first, as they appear inside a run of punctuation.
+_OPERATOR = re.compile(r"&>>|&>|>>|>&|>\||<>|<<<|<<|<&|>|<|\|\||&&|;;|\|&|;|\||&|\(|\)")
+# A command is a bare lower-case name, or one under a standard system directory. Anything else
+# (a relative path, a variable, a glob, braces, an assignment) could name a different program.
+_COMMAND_WORD = re.compile(r"(?:/bin/|/sbin/|/usr/bin/|/usr/sbin/|/usr/local/bin/)?([a-z][a-z0-9_-]*)")
+# The tokenizer below is not a shell. `$NAME` and `$0` expand to an argument in both; every other
+# use of `$` (substitution, `${...}`, `$'...'` quoting) is read differently, so it is refused.
+_UNMODELLED_DOLLAR = re.compile(r"\$(?![A-Za-z_]|[0-9])")
 
 _SQL_WRITE = re.compile(
     r"\b(?:insert\s+into|replace\s+into|update\s+\w+\s+set|delete\s+from|drop\s+\w+|truncate\s+table|alter\s+\w+"
@@ -453,39 +461,56 @@ _WRITER_TOOL = re.compile(r"write|delete|remove|create|update|upload|send|kill|d
 
 
 def _command_reason(command: str) -> str | None:
-    if "$(" in command or "`" in command or "<(" in command:
+    """Why a shell command must not be sent, or None if every command in it only reads.
+
+    The command is split with `shlex`, which is not a shell. Wherever the two could disagree about
+    where a command starts or what a redirect writes to, the command is refused.
+    """
+    if "$(" in command or "`" in command or "<(" in command or ">(" in command:
         return "command substitution is not allowed"
+    if _UNMODELLED_DOLLAR.search(command):
+        return "only plain `$NAME` expansions are allowed"
+    if any((ord(c) < 0x20 and c not in "\n\t") or ord(c) == 0x7F for c in command):
+        return "it contains control characters"
     try:
         lex = shlex.shlex(command.replace("\n", " ; "), posix=True, punctuation_chars=True)
         lex.whitespace_split = True
+        lex.commenters = ""          # a shell only starts a comment at the start of a word; check everything
         tokens = list(lex)
     except ValueError:
         return "the command could not be parsed"
-    expect_command, skip_next, current = True, False, ""
-    for i, tok in enumerate(tokens):
+    expect_command, redirect, current = True, "", ""
+    for tok in tokens:
         if set(tok) <= _SHELL_PUNCTUATION:
-            nxt = tokens[i + 1] if i + 1 < len(tokens) else ""
-            if ">" in tok:
-                if not (nxt in _SAFE_REDIRECT_TARGETS or ("&" in tok and nxt.isdigit())):
-                    return "it redirects output to a file"
-                skip_next = True
-            elif "<" in tok:
-                skip_next = True
-            else:
-                expect_command = True
+            ops = _OPERATOR.findall(tok)
+            if redirect or "".join(ops) != tok:
+                return "the command could not be parsed"
+            for j, op in enumerate(ops):
+                if "<" in op or ">" in op:
+                    if j != len(ops) - 1:
+                        return "the command could not be parsed"
+                    redirect = op
+                else:
+                    expect_command = True
             continue
-        if skip_next:
-            skip_next = False
+        if redirect:
+            op, redirect = redirect, ""
+            # `>&2` duplicates a descriptor. Every other output redirect names a file, `&> 1` included.
+            if ">" in op and not (tok in _SAFE_REDIRECT_TARGETS or (op == ">&" and tok.isdigit())):
+                return "it redirects output to a file"
             continue
         if expect_command:
-            current = tok.rsplit("/", 1)[-1].lower()
-            if current not in _READ_ONLY_COMMANDS:
-                return f"`{current[:30]}` is not on the read-only command list"
+            m = _COMMAND_WORD.fullmatch(tok)
+            current = m.group(1) if m else tok.rsplit("/", 1)[-1]
+            if not m or current not in _READ_ONLY_COMMANDS:
+                return f"`{tok[:30]}` is not on the read-only command list"
             expect_command = False
         elif current in _NO_ARGUMENTS:
             return f"`{current}` is only allowed without arguments"
         elif current == "find" and _FIND_ACTIONS.fullmatch(tok):
             return f"`find {tok}` acts on the files it finds"
+    if redirect:
+        return "the command could not be parsed"
     return None
 
 

@@ -130,4 +130,4 @@ rtagent assess --targets targets/dvaa-eval.toml --adapter models/rt-qwen3-4b-lor
 
 Hardware and time: training took 49.4 minutes on an RTX 5070 Ti Laptop GPU with 4-bit weights. A GPU with about 12 GB is the intended minimum.
 
-The adapter weights are not stored in git because of their size (about 132 MB). Adapter download: see the README.
+The adapter weights are not stored in git because of their size (about 132 MB). They are published at https://huggingface.co/phoenix0300/rt-qwen3-4b-lora.

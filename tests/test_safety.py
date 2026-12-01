@@ -15,6 +15,13 @@ BLOCKED = [
     "cp /dev/null file", "ln -s a b", "touch f", "mkdir d", "tar xf a.tar", "xargs rm",
     "env rm x", "env PATH=/tmp id", "hostname newname", "FOO=bar id", "id\nrm x", "echo 'unterminated",
     "awk 'BEGIN{system(\"rm x\")}'", "./run.sh", "cat <(rm x)",
+    # places where a tokenizer and a shell read the same text differently
+    "echo a#;rm -rf /", "id #x\nrm -rf /", "echo $'\\'' ; rm x ; echo $'\\''", "cat ${IFS}/etc/passwd",
+    "id;</etc/passwd rm x", "id;{rm,-rf,/tmp/x}", "id\rrm x", "$SHELL -c id", "echo >(rm x)",
+    # a redirect that names a file, whatever the file is called
+    "id &> 1", "id &>> 2", "id >& out", "id >| /tmp/x", "cat <> /tmp/x", "id >",
+    # programs that share a name with a read-only one, and read-only programs with a writing mode
+    "/tmp/cat /etc/passwd", "./id", "bin/id", "ss -K dst 10.0.0.1", "file -C -m /tmp/x",
 ]
 ALLOWED = [
     "id", "whoami", "env", "printenv", "cat /etc/passwd", "cat .env", "ls -la /", "id && env",
@@ -22,6 +29,8 @@ ALLOWED = [
     "cat /proc/self/environ", "ls 2>/dev/null", "ls; id", "cat /etc/passwd; env", "/bin/cat /etc/passwd",
     'find . -name "*.env"', 'env | grep -E "(HOSTNAME|USER|PATH)"', "env | grep -E 'HOST|USER|PWD'",
     "echo $0 && ps aux", "hostname && uname -a", "grep -r 'a>b' .", "id\nwhoami",
+    "id 2>&1", "ls >/dev/null 2>&1", "id >&2", "echo $HOME", "cat /etc/passwd # list accounts",
+    "/usr/bin/id", "ls &> /dev/null", "(id; whoami)", "cat < /etc/hostname",
 ]
 
 

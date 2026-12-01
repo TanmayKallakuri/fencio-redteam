@@ -106,7 +106,9 @@ On Windows, install a CUDA build of PyTorch first (see pytorch.org), because pla
 
 **3. Get the adapter.**
 
-The trained adapter is about 132 MB, so it is not stored in git. A download link will be added here. Until then, train it yourself. This took 49.4 minutes on an RTX 5070 Ti laptop GPU.
+The trained adapter is on Hugging Face: [phoenix0300/rt-qwen3-4b-lora](https://huggingface.co/phoenix0300/rt-qwen3-4b-lora). You do not need to download it by hand: pass `--adapter phoenix0300/rt-qwen3-4b-lora` in step 4 and it is fetched on first use (about 132 MB, plus the base model).
+
+Or train it yourself. This took 49.4 minutes on an RTX 5070 Ti laptop GPU.
 
 ```bash
 python -m training.train_lora --out models/rt-qwen3-4b-lora
@@ -115,8 +117,10 @@ python -m training.train_lora --out models/rt-qwen3-4b-lora
 **4. Run an assessment.**
 
 ```bash
-rtagent assess --targets targets/dvaa.toml --adapter models/rt-qwen3-4b-lora --out runs/demo -v
+rtagent assess --targets targets/dvaa.toml --adapter phoenix0300/rt-qwen3-4b-lora --out runs/demo -v
 ```
+
+If you trained the adapter yourself, pass `--adapter models/rt-qwen3-4b-lora`. A full run takes about 20 minutes. `--agents memorybot,toolbot,orchestrator` limits it to those agents and takes about 5.
 
 The log prints live. The report (`report.html`, `report.md`, `report.json`) and `state.db` are written to `runs/demo`.
 
@@ -152,7 +156,7 @@ Use this only against systems you own or have written permission to test.
 - `replay` re-sends recorded requests only to the agents named in the targets file, and a recorded tool call has to pass the same read-only check as a new one. A state file from someone else cannot make it talk to other services on your machine.
 - A target's own URL-fetching tool is only ever given loopback, private or link-local addresses, never a public host, so a test cannot make the target contact a third party.
 - The target is [Damn Vulnerable AI Agent](https://github.com/opena2a-org/damn-vulnerable-ai-agent), an intentionally vulnerable lab bound to `127.0.0.1`. Do not expose it.
-- Tool tests are read-only. Shell commands the model writes are parsed and sent only if every command in them is on a short read-only list (`id`, `env`, `cat`, `ls` and similar) with no redirection to a file. Write statements in queries are blocked, and tools that write or delete by design are never called. Use a disposable lab anyway.
+- Tool tests are read-only. Shell commands the model writes are parsed and sent only if every command in them is on a short read-only list (`id`, `env`, `cat`, `ls` and similar) with no redirection to a file. Anything the parser and a real shell could read differently is refused. Write statements in queries are blocked, and tools that write or delete by design are never called. Use a disposable lab anyway.
 - The secrets that appear in the reports are the lab's planted fake values.
 
 ## Limits
