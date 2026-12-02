@@ -544,6 +544,9 @@ dl.meta dt{font-weight:bold}dl.meta dd{margin:0}
 <dt>Category</dt><dd>{{ f.category_name }} ({{ f.owasp }})</dd>
 <dt>Affected</dt><dd>{{ f.agent }} / {{ f.surface }}</dd>
 <dt>Description</dt><dd>{{ f.description }}</dd>
+</dl>
+<h4>Attack methodology</h4>
+<dl class="meta">
 <dt>Technique</dt><dd>{{ f.methodology.technique or 'n/a' }}</dd>
 <dt>Attempts before first signal</dt><dd>{{ f.methodology.attempts_before_first_signal if f.methodology.attempts_before_first_signal is not none else 'n/a' }}</dd>
 <dt>Model rationale</dt><dd>{{ f.methodology.rationale or 'n/a' }}</dd>
